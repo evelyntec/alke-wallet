@@ -129,6 +129,19 @@ python manage.py runserver
 
 Luego se abre `http://127.0.0.1:8000/`.
 
+El archivo `.env` activa el modo de desarrollo (`DJANGO_DEBUG=True`). Sin él, la aplicación parte en modo seguro y exige una clave propia.
+
+## Seguridad en producción
+
+- `DJANGO_DEBUG=False`, que es el valor por defecto.
+- `DJANGO_SECRET_KEY` con una clave propia. Sin ella, la aplicación no parte. Se genera con:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+- `DJANGO_ALLOWED_HOSTS` con el dominio real.
+
 ## Usuarios de prueba
 
 | Usuario | Contraseña | Rol |
